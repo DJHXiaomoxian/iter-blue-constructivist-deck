@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+*.tgz
+
+# 生成物（每次运行 skill 都会重新生成）
+deck/
+out.pptx
+qa.pptx
+*.mp4
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini

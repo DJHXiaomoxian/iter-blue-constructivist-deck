@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年度总结范本 · 示例数据</title>
+<meta name="claude:search" content="A ten-page web presentation of a sample engineering annual review with fictional data. Page through with arrow keys or clicks; each page animates in with redaction bars, glitch type, decoding text and counting numbers. Paper-white background, black ink, one blue signal colour and a live rotating tokamak wireframe. Also called a web slide deck or keynote.">
+<meta name="description" content="年度总结范本（数据均为虚构）· 墨纸冷冽网页演示稿">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@300;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;800;900&display=swap">
+<style>
+/* INKLAB WEB DECK ENGINE · paper + ink + one signal colour. 1920×1080 stage scaled to fit. */
+:root{
+  --paper:#F6F5F2;--paper-2:#E8E6E1;--ink:#111111;--ink-2:#55534F;--mute:#9C9992;--line:#D3D0C9;
+  --signal:#004EA1;--signal-rgb:0,78,161;--volt:#C9E836;--letterbox:#DEDCD6;
+  --f-display:"Montserrat","Bahnschrift","Segoe UI",Arial,sans-serif;
+  --f-cn:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+  --f-mono:"JetBrains Mono","Consolas",monospace;
+  --ease:cubic-bezier(.2,.75,.1,1);--ease-in:cubic-bezier(.6,0,.85,.3);--m:96px;color-scheme:light}
+html,body{height:100%;margin:0}
+body{background:var(--letterbox);color:var(--ink);font-family:var(--f-cn);overflow:hidden;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;
+  background:radial-gradient(120% 95% at 50% 45%,var(--paper) 0%,var(--paper) 45%,var(--paper-2) 100%)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.44  0 0 0 0 0.42  0 0 0 .09 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+#torus{position:absolute;inset:0;z-index:1;pointer-events:none}
+
+/* HUD */
+.hud{position:absolute;z-index:40;pointer-events:none;font-family:var(--f-display)}
+.hud-mark{left:var(--m);top:50px;display:flex;align-items:center;gap:20px;line-height:1}
+.hud-mark img{height:78px;display:block}
+.hud-mark .vl{width:2px;height:70px;background:var(--ink)}
+.hud-mark b{display:block;font-weight:800;font-size:30px;letter-spacing:.01em}
+.hud-mark i{display:block;font-style:normal;font-weight:600;font-size:12px;letter-spacing:.08em;margin-top:6px}
+.hud-mark span{display:block;font-weight:300;font-size:25px;letter-spacing:.02em;margin-top:3px}
+.hud-mark span strong{font-weight:800}
+.hud-prog{right:var(--m);top:50px;text-align:right}
+.hud-prog .dots{display:flex;align-items:center;justify-content:flex-end}
+.hud-prog .dot{width:7px;height:7px;border-radius:50%;background:var(--signal);opacity:.35;position:relative;transition:all .5s var(--ease)}
+.hud-prog .seg{width:30px;height:2px;background:var(--signal);opacity:.2;transition:opacity .5s}
+.hud-prog .dot.past,.hud-prog .seg.past{opacity:1}
+.hud-prog .dot.now{opacity:1;background:transparent;width:16px;height:16px;border:2px solid var(--signal)}
+.hud-prog .dot.now::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--signal)}
+.hud-prog .lbl{margin-top:10px;font-family:var(--f-mono);font-size:12px;letter-spacing:.22em;color:var(--ink-2)}
+.hud-foot{right:var(--m);bottom:56px;font-size:15px;letter-spacing:.06em;font-weight:500;display:flex;align-items:center;gap:14px}
+.hud-foot b{font-weight:800}
+.hud-foot::after{content:"";width:22px;height:4px;background:var(--ink)}
+.hud-count{left:var(--m);bottom:56px;font-family:var(--f-mono);font-size:13px;letter-spacing:.2em;color:var(--ink-2);pointer-events:auto;cursor:pointer;display:flex;gap:16px;align-items:center}
+.hud-count:hover .n{color:var(--signal)}
+.hud-cap{left:50%;bottom:44px;transform:translateX(-50%);text-align:center;width:1100px}
+.hud-cap .cn{font-family:var(--f-cn);font-size:22px;font-weight:500;letter-spacing:.14em;min-height:30px}
+.hud-cap .en{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.32em;color:var(--mute);margin-top:6px;text-transform:uppercase;min-height:15px}
+.hud-cap .cn::after{content:"";display:inline-block;width:2px;height:20px;background:var(--signal);margin-left:6px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hud-ticks{left:0;right:0;top:0;height:6px;display:flex;gap:2px}
+.hud-ticks i{flex:1;height:3px;background:var(--line);transition:background .4s}
+.hud-ticks i.on{background:var(--ink)}.hud-ticks i.cur{background:var(--signal)}
+
+/* transitions */
+#shutter{position:absolute;inset:0;z-index:45;pointer-events:none;overflow:hidden}
+#shutter i{position:absolute;left:-60%;width:60%;background:var(--ink);filter:blur(1.5px);opacity:0}
+#shutter.run i{animation:sweep .62s var(--ease-in) forwards}
+#shutter.rev i{left:auto;right:-60%}
+#shutter.run.rev i{animation-name:sweepRev}
+@keyframes sweep{0%{opacity:1;transform:translateX(0) scaleX(.3)}100%{opacity:1;transform:translateX(290%) scaleX(1.4)}}
+@keyframes sweepRev{0%{opacity:1;transform:translateX(0) scaleX(.3)}100%{opacity:1;transform:translateX(-290%) scaleX(1.4)}}
+#scan{position:absolute;left:0;right:0;top:50%;height:0;background:var(--ink);z-index:46;pointer-events:none;transform:translateY(-50%)}
+#scan.run{animation:scan .9s var(--ease) forwards}
+@keyframes scan{0%{height:0}38%{height:1080px}62%{height:1080px}100%{height:0}}
+#scan::after{content:attr(data-code);position:absolute;inset:0;display:grid;place-items:center;color:var(--paper);font:800 26px/1 var(--f-mono);letter-spacing:.6em;opacity:0}
+#scan.run::after{animation:scanTxt .9s linear forwards}
+@keyframes scanTxt{30%{opacity:0}40%{opacity:1}58%{opacity:1}62%{opacity:0}}
+
+.slide{position:absolute;inset:0;z-index:10;visibility:hidden;font-family:var(--f-cn)}
+.slide.is-active{visibility:visible}
+.slide.out{animation:whipOut .55s var(--ease-in) forwards}
+.slide.in{animation:whipIn .75s var(--ease) both}
+.slide.out.rev{animation-name:whipOutRev}.slide.in.rev{animation-name:whipInRev}
+@keyframes whipOut{to{transform:translateX(-140px) skewX(-4deg);filter:blur(16px);opacity:0}}
+@keyframes whipIn{from{transform:translateX(160px) skewX(-4deg);filter:blur(16px);opacity:0}}
+@keyframes whipOutRev{to{transform:translateX(140px) skewX(4deg);filter:blur(16px);opacity:0}}
+@keyframes whipInRev{from{transform:translateX(-160px) skewX(4deg);filter:blur(16px);opacity:0}}
+
+/* entrance vocabulary */
+.js .slide:not(.played) [data-a]{opacity:0}
+.slide.play [data-a="rise"]{animation:rise .9s var(--ease) var(--d,0s) both}
+.slide.play [data-a="fade"]{animation:fade 1.1s ease var(--d,0s) both}
+.slide.play [data-a="left"]{animation:fromLeft .9s var(--ease) var(--d,0s) both}
+.slide.play [data-a="scale"]{animation:scaleIn 1.1s var(--ease) var(--d,0s) both}
+.slide.play [data-a="draw"]{animation:fade .01s var(--d,0s) both}
+.slide.play [data-a="draw"] .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.4s var(--ease) calc(var(--d,0s) + var(--dd,0s)) forwards}
+.slide.play [data-a="glitch"]{animation:glitch .9s steps(1) var(--d,0s) both}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fromLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes scaleIn{from{opacity:0;transform:scale(1.08);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes glitch{0%{opacity:0}
+  8%{opacity:1;transform:translate(-14px,0);clip-path:inset(10% 0 55% 0)}
+  16%{transform:translate(18px,0);clip-path:inset(60% 0 8% 0)}
+  24%{transform:translate(-6px,0);clip-path:inset(30% 0 30% 0)}
+  32%{transform:none;clip-path:inset(0);opacity:.6}
+  40%{opacity:1;transform:translate(8px,0);clip-path:inset(0 0 70% 0)}
+  48%,100%{opacity:1;transform:none;clip-path:inset(0)}}
+[data-a="redact"]{position:relative}
+.slide.play [data-a="redact"]{animation:redTxt 1s steps(1) var(--d,0s) both}
+[data-a="redact"]::after{content:"";position:absolute;inset:-2px -4px;background:var(--ink);transform:scaleX(0);transform-origin:left;pointer-events:none;z-index:3}
+.slide.play [data-a="redact"]::after{animation:redBar 1s var(--ease) var(--d,0s) both}
+@keyframes redTxt{0%{opacity:0}48%{opacity:1}}
+@keyframes redBar{0%{transform:scaleX(0);transform-origin:left}46%{transform:scaleX(1);transform-origin:left}54%{transform:scaleX(1);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+.sigbar[data-a="redact"]::after{background:var(--signal)}
+.strike{position:relative;display:inline-block}
+.strike>.bar{position:absolute;left:-14px;right:-14px;top:50%;height:.30em;margin-top:-.15em;background:var(--ink);transform:scaleX(0);transform-origin:left;display:flex;align-items:center;justify-content:flex-end;padding-right:10px}
+.strike>.bar em{font:600 11px/1 var(--f-mono);letter-spacing:.2em;color:var(--paper);font-style:normal;opacity:0}
+.slide.play .strike>.bar{animation:strike .7s var(--ease) var(--d,0s) forwards}
+.slide.play .strike>.bar em{animation:fade .3s ease calc(var(--d,0s) + .6s) forwards}
+@keyframes strike{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){
+  .slide.play [data-a],.slide.play [data-a]::after,.slide.out,.slide.in,#shutter i,#scan{animation:none!important}
+  .js .slide:not(.played) [data-a]{opacity:1}
+  .slide.play .strike>.bar{transform:scaleX(1);animation:none}}
+
+/* atoms */
+.k{font-family:var(--f-mono);font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-2)}
+.k b{color:var(--ink);font-weight:600}
+.tag{display:inline-block;background:var(--ink);color:var(--paper);font:700 12px/1 var(--f-display);letter-spacing:.14em;padding:6px 10px 5px;text-transform:uppercase;white-space:nowrap}
+.tag.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.tag.s{background:var(--signal)}
+.tag.v{background:var(--volt);color:var(--ink)}
+.num{font-family:var(--f-display);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:.9}
+.h{font-family:var(--f-cn);font-weight:900;letter-spacing:.04em;line-height:1.1;margin:0}
+.p{font-size:20px;line-height:1.75;color:var(--ink-2);margin:0}
+.p b{color:var(--ink);font-weight:700}
+.hl{color:var(--signal)}
+.ttl{position:absolute;left:var(--m);top:178px;display:flex;flex-direction:column;gap:14px;z-index:2}
+.ttl .h{font-size:58px}
+.ttl .sub{display:flex;gap:14px;align-items:center}
+.codebox{background:var(--ink);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background-image:radial-gradient(120% 120% at 30% 20%,#2a2a2a 0%,var(--ink) 60%)}
+.codebox::before{content:"";position:absolute;top:14px;right:14px;width:10px;height:10px;border-radius:50%;background:#8d8b86}
+.codebox .c{font:800 96px/1 var(--f-display)}
+.codebox .d{font:500 14px/1 var(--f-display);letter-spacing:.12em;margin-top:16px;opacity:.85}
+.codebox-cap{font:600 14px/1 var(--f-display);letter-spacing:.16em;text-align:center;margin-bottom:8px;color:var(--ink-2)}
+.plate{display:flex;align-items:stretch}
+.plate .sq{width:96px;height:96px;background:var(--ink);display:grid;place-items:center}
+.plate .sq svg{width:58px}
+.plate .tx{padding:4px 0 0 16px;display:flex;flex-direction:column;justify-content:center;border-bottom:3px solid var(--ink);min-width:520px}
+.plate .r{font:500 21px/1 var(--f-display);letter-spacing:.06em}
+.plate .n{font:900 42px/1.15 var(--f-cn);letter-spacing:.08em}
+.ph{position:relative;overflow:hidden;background:var(--paper-2)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.12) brightness(1.04);transition:filter .9s var(--ease),transform 1.2s var(--ease)}
+.ph:hover img,.ph.hot img{filter:grayscale(0) contrast(1.02);transform:scale(1.04)}
+.ph .lb{position:absolute;left:0;bottom:0;z-index:2;background:var(--ink);color:var(--paper);font:600 11px/1 var(--f-mono);letter-spacing:.18em;padding:7px 10px}
+.ph .cn-lb{position:absolute;right:0;top:0;z-index:2;background:var(--paper);font:700 14px/1 var(--f-cn);padding:7px 10px;letter-spacing:.1em}
+.ph .corner{position:absolute;width:18px;height:18px;border:2px solid var(--paper);z-index:2}
+.ph .corner.tl{top:10px;left:10px;border-right:0;border-bottom:0}
+.ph .corner.br{bottom:10px;right:10px;border-left:0;border-top:0}
+.sheet{display:flex;flex-direction:column}
+.sheet .row{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:16px;letter-spacing:.06em;position:relative}
+.sheet .row:first-child{border-top:2px solid var(--ink)}
+.sheet .row .i{color:var(--mute)}
+.sheet .row .t{font-family:var(--f-cn);font-size:18px;letter-spacing:.06em}
+.sheet .row .t small{font:500 11px var(--f-mono);letter-spacing:.2em;color:var(--mute);margin-left:10px}
+.sheet .row .v{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;font-family:var(--f-cn);font-size:19px}
+.sheet .row:hover{background:linear-gradient(90deg,transparent,rgba(0,0,0,.035))}
+.sheet .row:hover .i{color:var(--signal)}
+.hit{cursor:pointer;pointer-events:auto}
+#index{position:absolute;inset:0;z-index:60;background:rgba(246,245,242,.96);display:none;padding:150px var(--m) 120px}
+#index.open{display:block;animation:fade .3s ease}
+#index .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+#index button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:16px 16px 18px;border-top:2px solid var(--ink);transition:background .25s}
+#index button:hover,#index button:focus-visible{background:var(--ink);color:var(--paper)}
+#index button .i{font:600 12px/1 var(--f-mono);letter-spacing:.2em;color:var(--mute)}
+#index button .t{font-size:19px;font-weight:700;letter-spacing:.06em}
+#index button.cur{border-color:var(--signal)}
+#index .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:36px}
+#index .hd .h{font-size:48px}
+#hint{position:absolute;right:var(--m);bottom:100px;z-index:41;font:500 11px/1.6 var(--f-mono);letter-spacing:.2em;color:var(--mute);text-align:right;transition:opacity 1s}
+#hint.gone{opacity:0}
+svg.leads{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;overflow:visible}
+svg.leads .dr{fill:none;stroke:var(--ink);stroke-width:1.3}
+svg.leads circle{fill:var(--ink)}svg.leads circle.sig{fill:var(--signal)}
+.callout{position:absolute;display:flex;flex-direction:column;gap:6px}
+.callout .t{font:700 15px/1 var(--f-display);letter-spacing:.12em}
+.callout .s{font:500 11px/1 var(--f-mono);letter-spacing:.18em;color:var(--mute)}
+
+/* ---- this deck ---- */
+.cov-tag{position:absolute;left:96px;top:250px}
+.cov-year{position:absolute;left:80px;top:300px;font:800 330px/0.82 var(--f-display);letter-spacing:-.045em;margin:0}
+.cov-year sup{display:inline-block;width:34px;height:34px;background:var(--signal);vertical-align:top;margin:22px 0 0 14px}
+.cov-cn{position:absolute;left:96px;top:612px;font:900 78px/1 var(--f-cn);letter-spacing:.18em}
+.cov-k{position:absolute;left:96px;top:720px}
+.cov-plate{position:absolute;left:96px;top:800px}
+
+.toc-h{position:absolute;left:96px;top:250px}
+.toc-h .h{font-size:170px;letter-spacing:.06em;line-height:1}
+.toc-h .k{margin-top:22px;display:block}
+.toc{position:absolute;left:760px;right:96px;top:230px;display:flex;flex-direction:column;z-index:0;isolation:isolate}
+.toc a{all:unset;cursor:pointer;display:grid;grid-template-columns:110px 90px 1fr 60px;align-items:center;gap:20px;height:132px;border-top:1px solid var(--line);padding:0 18px;position:relative;transition:color .35s var(--ease)}
+.toc a:last-child{border-bottom:1px solid var(--line)}
+.toc a::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease);z-index:-1}
+.toc a:hover,.toc a:focus-visible{color:var(--paper)}
+.toc a:hover::before,.toc a:focus-visible::before{transform:scaleX(1)}
+.toc a:hover .tag{background:var(--signal)}
+.toc .no{font:300 48px/1 var(--f-display)}
+.toc .t{display:flex;flex-direction:column;gap:10px}
+.toc .t b{font:800 38px/1 var(--f-cn);letter-spacing:.1em}
+.toc .t i{font:500 13px/1 var(--f-mono);font-style:normal;letter-spacing:.2em;opacity:.6;text-transform:uppercase}
+.toc .ar{font:400 30px/1 var(--f-display);justify-self:end;transition:transform .35s var(--ease)}
+.toc a:hover .ar{transform:translateX(8px)}
+
+.div .rings{position:absolute;inset:0;width:1920px;height:1080px}
+.div .rings circle{fill:none;stroke:var(--line);stroke-width:1.2}
+.div .rings circle.sp{stroke-dasharray:6 10;transform-origin:var(--ox) var(--oy);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.giant{position:absolute;inset:0}
+.giant .g{position:absolute;left:0;right:0;top:300px;text-align:center;font:800 400px/1 var(--f-display);letter-spacing:-.03em;white-space:nowrap}
+.giant .g.inv{color:var(--paper);clip-path:circle(var(--r) at var(--cx) calc(var(--cy) - 300px))}
+.giant .disc{position:absolute;border-radius:50%;background:var(--ink);left:calc(var(--cx) - var(--r));top:calc(var(--cy) - var(--r));width:calc(var(--r)*2);height:calc(var(--r)*2)}
+.slide.play .giant .disc{animation:disc 1.2s var(--ease) .35s both}
+.slide.play .giant .g.inv{animation:discClip 1.2s var(--ease) .35s both}
+@keyframes disc{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes discClip{from{clip-path:circle(0px at var(--cx) calc(var(--cy) - 300px))}to{clip-path:circle(var(--r) at var(--cx) calc(var(--cy) - 300px))}}
+.div .cbx{position:absolute;right:96px;top:176px;width:320px}
+.div .cbx .codebox{height:220px}
+.div .plate{position:absolute;left:96px;top:820px}
+.spark{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--volt);animation:pulse 1.6s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.5)}}
+
+.mkj-big{position:absolute;left:84px;top:330px;font-size:300px;display:flex;align-items:flex-end}
+.mkj-big i{font-style:normal;font-size:120px;color:var(--signal);margin:0 0 22px 10px}
+.mkj-k{position:absolute;left:96px;top:630px}
+.mkj-rule{position:absolute;left:96px;top:668px;width:900px;height:3px;background:var(--ink);transform-origin:left}
+.slide.play .mkj-rule{animation:grow 1s var(--ease) .9s both}
+.trio{position:absolute;left:96px;top:700px;display:flex;gap:110px}
+.trio .num{font-size:86px}
+.trio .l{font:800 18px/1 var(--f-cn);letter-spacing:.1em;margin-top:14px}
+.trio .l i{display:block;font:500 11px/1 var(--f-mono);font-style:normal;letter-spacing:.2em;color:var(--mute);margin-top:8px}
+.mkj-r{position:absolute;left:1100px;right:96px;top:300px}
+.mkj-r .k{display:block;margin-bottom:18px}
+.mkj-r .p{margin-top:28px;font-size:18px}
+
+.pipe{position:absolute;left:96px;right:96px;top:330px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.pipe .pc{display:flex;flex-direction:column;gap:16px;border-top:3px solid var(--ink);padding-top:20px;min-width:0;transition:transform .45s var(--ease)}
+.pipe .pc:hover{transform:translateY(-8px)}
+.pipe .pc .top{display:flex;justify-content:space-between;align-items:center}
+.pipe .pc .code{font:800 40px/1 var(--f-display)}
+.pipe .pc .nm{font:800 22px/1.35 var(--f-cn);letter-spacing:.06em}
+.pipe .pc .nm i{display:block;font:500 12px/1 var(--f-mono);font-style:normal;letter-spacing:.2em;color:var(--mute);margin-top:8px;text-transform:uppercase}
+.pipe .pc .num{font-size:110px;margin-top:8px}
+.pipe .pc .num small{font:700 18px/1.2 var(--f-cn);letter-spacing:.06em;display:block;margin-top:10px;color:var(--ink-2)}
+.pipe .pc .p{font-size:16.5px;line-height:1.7}
+.pipe .pc .mini{font:500 13px/1.6 var(--f-cn);letter-spacing:.06em;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.pipe .pc.dim .num{color:transparent;-webkit-text-stroke:2px var(--ink)}
+
+.tl-stat{position:absolute;right:96px;top:176px;display:flex;align-items:flex-end;gap:22px}
+.tl-stat .num{font-size:190px;color:var(--signal)}
+.tl-stat .l{padding-bottom:18px;display:flex;flex-direction:column;gap:10px}
+.tl-stat .l b{font:900 40px/1 var(--f-cn);letter-spacing:.1em}
+.tl .axis{position:absolute;left:150px;right:150px;top:760px;height:3px;background:var(--ink);transform-origin:left}
+.slide.play .tl .axis{animation:grow 1.2s var(--ease) .3s both}
+.tl .mt{position:absolute;top:760px;width:1px;height:12px;background:var(--ink)}
+.tl .mt span{position:absolute;top:20px;left:-12px;font:500 12px/1 var(--f-mono);color:var(--mute);letter-spacing:.1em}
+.tl .node{position:absolute;top:440px;width:280px;margin-left:-140px;display:flex;flex-direction:column;align-items:center;outline:none}
+.tl .node .code{font:800 92px/1 var(--f-display);letter-spacing:-.02em;transition:color .3s}
+.tl .node .stem{width:1px;height:188px;background:var(--ink);transform-origin:top}
+.slide.play .tl .node .stem{animation:growY .7s var(--ease) var(--d,0s) both}
+@keyframes growY{from{transform:scaleY(0)}to{transform:none}}
+.tl .node .pin{width:20px;height:20px;border:2px solid var(--ink);background:var(--paper);border-radius:50%;margin-top:-10px;transition:all .3s}
+.tl .node .meta{position:absolute;top:360px;width:280px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.tl .node .meta .d{font:600 18px/1 var(--f-mono);letter-spacing:.12em}
+.tl .node .meta b{font:800 19px/1.3 var(--f-cn);letter-spacing:.06em}
+.tl .node:hover .pin,.tl .node.last .pin{background:var(--signal);border-color:var(--signal)}
+.tl .node.last .pin{animation:pulse 1.4s ease-in-out infinite alternate}
+.tl .node:hover .code{color:var(--signal)}
+.tl .wpp{position:absolute;top:732px;height:28px;background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 9px);box-shadow:inset 0 0 0 2px var(--ink)}
+.tl .wpp-l{position:absolute;top:690px;font:600 13px/1 var(--f-mono);letter-spacing:.16em}
+
+.hrs{position:absolute;left:96px;top:310px;display:flex;gap:64px;align-items:flex-end}
+.hrs .num{font-size:128px}
+.hrs .num small{font:800 56px/1 var(--f-display);margin-left:8px}
+.hrs .num.o{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.hrs .k{display:block;margin-top:16px}
+.bars{position:absolute;left:96px;top:600px;width:1180px;display:flex;flex-direction:column;gap:24px}
+.bars .br{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center}
+.bars .br .lb{font:800 20px/1 var(--f-display);letter-spacing:.08em}
+.bars .track{position:relative;height:52px;display:flex;align-items:center}
+.bars .seg{height:100%;transform-origin:left;display:flex;align-items:center;padding-left:14px;font:600 14px/1 var(--f-mono);letter-spacing:.06em;white-space:nowrap}
+.bars .seg.a{background:var(--ink);color:var(--paper)}
+.bars .seg.b{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 9px);box-shadow:inset 0 0 0 2px var(--ink)}
+.bars .out{font:600 14px/1 var(--f-mono);letter-spacing:.06em;margin-left:14px;white-space:nowrap}
+.slide.play .bars .seg{animation:grow 1.2s var(--ease) var(--d,0s) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bars .axis{position:relative;margin-left:130px;width:1050px;height:20px;border-top:1px solid var(--ink)}
+.bars .axis span{position:absolute;top:8px;font:500 12px/1 var(--f-mono);color:var(--mute);transform:translateX(-50%)}
+.bars .lg{font:500 12px/1 var(--f-mono);letter-spacing:.14em;color:var(--ink-2);display:flex;gap:28px;align-items:center;margin-left:130px}
+.bars .lg i{display:inline-block;width:22px;height:12px;background:var(--ink);vertical-align:-1px;margin-right:8px}
+.bars .lg i.b{background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 6px);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.hr-side{position:absolute;left:1380px;top:330px;width:444px}
+.loss{border:2px solid var(--ink);padding:26px 28px 24px}
+.loss .num{font-size:96px;color:var(--signal)}
+.loss .k{display:block;margin-bottom:14px}
+.loss .s{font:500 13px/1.6 var(--f-mono);letter-spacing:.08em;color:var(--ink-2);margin-top:14px}
+.hr-side .p{font-size:17px;margin-top:26px}
+
+.inc-big{position:absolute;left:84px;top:300px;font-size:250px;display:flex;align-items:flex-end;gap:24px}
+.inc-big small{font:300 52px/1 var(--f-display);letter-spacing:.02em;color:var(--ink-2);margin-bottom:24px}
+.inc-tags{position:absolute;left:96px;top:540px;display:flex;gap:12px}
+.inc-ph{position:absolute;left:96px;top:600px;display:flex;gap:18px}
+.inc-ph .ph{width:282px;height:262px}
+.inc-r{position:absolute;left:1040px;right:96px;top:300px}
+.inc-r .p{font-size:17px;margin-top:26px}
+
+.acts{position:absolute;left:96px;right:96px;top:330px;display:flex;flex-direction:column}
+.acts .a{display:grid;grid-template-columns:90px 300px 330px 1fr;gap:28px;align-items:center;padding:26px 0;border-top:1px solid var(--line);transition:background .3s}
+.acts .a:first-child{border-top:3px solid var(--ink)}
+.acts .a:hover{background:linear-gradient(90deg,rgba(0,0,0,.035),transparent)}
+.acts .a:hover .i{color:var(--signal)}
+.acts .i{font:600 15px/1 var(--f-mono);letter-spacing:.2em;color:var(--mute)}
+.acts b{font:900 38px/1 var(--f-cn);letter-spacing:.12em}
+.acts .kw{display:flex;gap:30px;font:800 30px/1 var(--f-cn);letter-spacing:.08em}
+.acts .p{font-size:17.5px;line-height:1.65}
+
+.thx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center}
+.thx svg{width:170px;color:var(--ink)}
+.thx .h{font-size:120px;letter-spacing:.4em;margin-right:-.4em}
+.thx .mono{font:500 14px/1 var(--f-mono);letter-spacing:.3em;color:var(--ink-2)}
+.creed4{display:flex;gap:48px;font:600 15px/1 var(--f-mono);letter-spacing:.2em}
+.creed4 span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--signal);margin-right:12px;vertical-align:2px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="glyph" viewBox="0 0 120 64"><path fill="currentColor" fill-rule="evenodd" d="M32 10a22 22 0 1 1 0 44 22 22 0 1 1 0-44zm0 10a12 12 0 1 0 0 24 12 12 0 1 0 0-24z"/><path fill="currentColor" d="M72 8h14a24 24 0 0 1 0 48H72z"/></symbol></svg>
+<div id="viewport"><div id="stage">
+  <canvas id="torus"></canvas>
+  <div class="hud hud-ticks"></div>
+  <div class="hud hud-mark"><img src="{{logo}}" alt="中核二三"><div class="vl"></div><div><b>ITER · CNI23</b><i>TOKAMAK ASSEMBLY · 2025</i><span>ANNUAL <strong>REVIEW</strong></span></div></div>
+  <div class="hud hud-prog"><div class="dots"></div><div class="lbl"></div></div>
+  <div class="hud hud-count" title="目录 (G)"><span class="tag">INTRO</span><span class="n">01 / 10</span><span style="color:var(--mute)">INDEX</span></div>
+  <div class="hud hud-cap"><div class="cn"></div><div class="en"></div></div>
+  <div class="hud hud-foot">COMPILED BY <b>CNI23</b></div>
+
+<!-- NOTE: every figure, date, package name and event in this sample deck is fictional. -->
+<!-- ===== SLIDES START ===== (one <section class="slide"> per page; data-sec = index into #sections; optional data-signal="#C8102E" for 党建 pages) -->
+<!-- 01 COVER -->
+<section class="slide" data-sec="0" data-title="工程部年度总结" data-torus="1330,560,345,1,1.05"
+  data-cap="年度总结范本 · 页内数据均为虚构示例" data-capen="sample deck · all figures are fictional">
+  <div class="cov-tag" data-a="fade" style="--d:.1s"><span class="tag">Annual Review · SAMPLE DATA</span></div>
+  <h1 class="cov-year" data-a="glitch" style="--d:.25s">2025<sup></sup></h1>
+  <div class="cov-cn" data-a="redact" style="--d:.7s">工程部年度总结</div>
+  <div class="cov-k k" data-a="fade" style="--d:1s" data-scramble>CNI23 · ITER ENGINEERING DEPARTMENT · SAMPLE DECK · FICTIONAL DATA</div>
+  <div class="cov-plate plate" data-a="left" style="--d:1.2s"><div class="sq"><svg viewBox="0 0 120 64"><use href="#glyph" style="color:var(--paper)"/></svg></div><div class="tx"><div class="r">DEPARTMENT / 汇报部门</div><div class="n">工程部</div></div></div>
+  <svg class="leads" viewBox="0 0 1920 1080">
+    <g data-a="draw" style="--d:1.4s"><polyline class="dr" pathLength="1" points="1215,360 1152,250 1012,250"/><circle cx="1215" cy="360" r="6"/></g>
+    <g data-a="draw" style="--d:1.6s"><polyline class="dr" pathLength="1" points="1560,690 1640,800 1800,800"/><circle class="sig" cx="1560" cy="690" r="8"/></g>
+  </svg>
+  <div class="callout" data-a="fade" style="left:1012px;top:200px;--d:1.9s"><span class="t">VACUUM VESSEL</span><span class="s">TOKAMAK · 9 SECTORS</span></div>
+  <div class="callout" data-a="fade" style="left:1640px;top:812px;--d:2.1s"><span class="t">PLASMA LINE</span><span class="s">q = 3 · FIELD LINE</span></div>
+</section>
+
+<!-- 02 CONTENTS -->
+<section class="slide" data-sec="0" data-title="目录" data-torus="off"
+  data-cap="四个部分：工程进展、部门亮点、问题与措施、协调事项。" data-capen="contents · four parts">
+  <div class="toc-h"><h2 class="h" data-a="redact" style="--d:.1s">目录</h2><span class="k" data-a="fade" style="--d:.5s" data-scramble>CONTENTS · 04 PARTS</span></div>
+  <nav class="toc">
+    <a data-go="2" data-a="rise" style="--d:.3s"><span class="tag">PRG</span><span class="no">01</span><span class="t"><b>工程进展</b><i>project progress</i></span><span class="ar">→</span></a>
+    <a data-go="2" data-a="rise" style="--d:.4s"><span class="tag">ACH</span><span class="no">02</span><span class="t"><b>部门亮点</b><i>department highlights</i></span><span class="ar">→</span></a>
+    <a data-go="7" data-a="rise" style="--d:.5s"><span class="tag">GAP</span><span class="no">03</span><span class="t"><b>存在的问题及措施</b><i>issues &amp; actions</i></span><span class="ar">→</span></a>
+    <a data-go="9" data-a="rise" style="--d:.6s"><span class="tag">SUP</span><span class="no">04</span><span class="t"><b>需协调解决的问题</b><i>matters to coordinate</i></span><span class="ar">→</span></a>
+  </nav>
+</section>
+
+<!-- 03 SECTION PRG -->
+<section class="slide div" data-sec="1" data-tr="scan" data-title="01 · 工程进展" data-torus="960,600,640,.16,1.4"
+  data-cap="工程进展：四个工作包与关键节点。" data-capen="section 01 — packages and milestones">
+  <svg class="rings" viewBox="0 0 1920 1080" data-a="fade" style="--ox:1130px;--oy:540px"><circle cx="1130" cy="540" r="330"/><circle class="sp" cx="1130" cy="540" r="430"/><circle cx="1130" cy="540" r="570"/><circle cx="1130" cy="540" r="750"/><circle cx="1130" cy="540" r="960"/></svg>
+  <div class="giant" style="--cx:1130px;--cy:540px;--r:255px">
+    <div class="g" data-a="glitch" style="--d:.05s">PRG</div><div class="disc"></div><div class="g inv">PRG</div>
+  </div>
+  <i class="spark" data-a="fade" style="left:1370px;top:300px;--d:1.3s"></i>
+  <div class="cbx" data-a="redact" style="--d:.5s"><div class="codebox-cap">SECTION</div><div class="codebox"><span class="c">01</span><span class="d">PROJECT PROGRESS</span></div><div class="k" style="margin-top:14px;text-align:right">ITER PROJECT · 2025</div></div>
+  <div class="plate" data-a="left" style="--d:.8s"><div class="sq"><svg viewBox="0 0 120 64"><use href="#glyph" style="color:var(--paper)"/></svg></div><div class="tx"><div class="r">SECTION 01 / PRG</div><div class="n">工程进展</div></div></div>
+</section>
+
+<!-- 04 MILESTONES -->
+<section class="slide" data-sec="1" data-title="关键节点完成情况" data-torus="off"
+  data-cap="关键节点：计划 12 个，实际完成 13 个，完成率 108%。" data-capen="milestones — 12 planned, 13 delivered">
+  <div class="ttl"><div class="sub" data-a="fade"><span class="tag">01.1</span><span class="k">MILESTONE PERFORMANCE · 2025</span></div><h2 class="h" data-a="redact" style="--d:.1s">关键节点完成情况</h2></div>
+  <div class="mkj-big num" data-a="fade" style="--d:.3s"><span data-count="108" data-dur="1500">108</span><i>%</i></div>
+  <div class="mkj-k k" data-a="fade" style="--d:.8s"><b>累计完成率</b> · completion rate = on-time rate</div>
+  <div class="mkj-rule"></div>
+  <div class="trio">
+    <div data-a="rise" style="--d:1s"><div class="num" data-count="12">12</div><div class="l">计划节点<i>PLANNED</i></div></div>
+    <div data-a="rise" style="--d:1.1s"><div class="num hl" data-count="13">13</div><div class="l">实际完成<i>DELIVERED</i></div></div>
+    <div data-a="rise" style="--d:1.2s"><div class="num" data-count="13">13</div><div class="l">按时完成<i>ON TIME</i></div></div>
+  </div>
+  <div class="mkj-r">
+    <span class="k" data-a="fade" style="--d:.4s"><b>NODE SHEET</b> · 5 ROWS</span>
+    <div class="sheet">
+      <div class="row" data-a="rise" style="--d:.5s"><span class="i">01</span><span class="t">PKG-A <small>主体结构</small></span><span class="v">04 个</span></div>
+      <div class="row" data-a="rise" style="--d:.58s"><span class="i">02</span><span class="t">PKG-B <small>M1 · M2 · M3 吊装</small></span><span class="v">04 个</span></div>
+      <div class="row" data-a="rise" style="--d:.66s"><span class="i">03</span><span class="t">PKG-C <small>现场安装</small></span><span class="v">03 个</span></div>
+      <div class="row" data-a="rise" style="--d:.74s"><span class="i">04</span><span class="t">PKG-D <small>前期准备</small></span><span class="v">01 个</span></div>
+      <div class="row" data-a="rise" style="--d:.82s"><span class="i">05</span><span class="t">超计划完成</span><span class="v hl">+1 个</span></div>
+    </div>
+    <p class="p" data-a="fade" style="--d:1.3s"><b>截至 12 月，</b>示例项目年度关键节点计划完成 12 个，实际完成 13 个；按时完成 13 个，按时完成率 108%。（虚构数据）</p>
+  </div>
+</section>
+
+<!-- 05 CONTRACTS -->
+<section class="slide" data-sec="1" data-title="四个工作包整体完成情况" data-torus="off"
+  data-cap="四个工作包齐头并进：PKG-A · B · C · D。" data-capen="four packages in parallel">
+  <div class="ttl"><div class="sub" data-a="fade"><span class="tag">01.2</span><span class="k">PACKAGES · PKG-A · PKG-B · PKG-C · PKG-D</span></div><h2 class="h" data-a="redact" style="--d:.1s">四个工作包整体完成情况</h2></div>
+  <div class="pipe">
+    <div class="pc" data-a="rise" style="--d:.3s"><div class="top"><span class="code" data-scramble>PKG-A</span><span class="tag">已完成</span></div><div class="nm">主体结构<i>Main structure</i></div><div class="num"><span data-count="120">120</span><small>个里程碑</small></div><p class="p">10 月底完成包内全部工作；其中一项返修作业比计划提前 20 天收尾。</p><div class="mini">示例数据 · 纯属虚构</div></div>
+    <div class="pc" data-a="rise" style="--d:.4s"><div class="top"><span class="code" data-scramble>PKG-B</span><span class="tag s">进行中</span></div><div class="nm">模块组装<i>Module assembly</i></div><div class="num"><span data-count="86">86</span><small>个工作项</small></div><p class="p">首个模块 M1 于 3.15 吊装就位，M2 于 7.08、M3 于 10.20 吊装就位。</p><div class="mini">示例数据 · 纯属虚构</div></div>
+    <div class="pc" data-a="rise" style="--d:.5s"><div class="top"><span class="code" data-scramble>PKG-C</span><span class="tag s">进行中</span></div><div class="nm">现场安装<i>Site installation</i></div><div class="num"><span data-count="42">42</span><small>个工作项</small></div><p class="p">M1 现场主要安装 06 月完成，M2 于 09 月完成；M3 现场安装 12 月启动。</p><div class="mini">与 PKG-B 衔接推进</div></div>
+    <div class="pc dim" data-a="rise" style="--d:.6s"><div class="top"><span class="code" data-scramble>PKG-D</span><span class="tag o">准备阶段</span></div><div class="nm">后续工作<i>Follow-on work</i></div><div class="num"><span data-count="30">30</span><small>个工作项</small></div><p class="p">通用文件编制与专用工具设计进行中；首批范围内工作已于 12 月启动。</p><div class="mini">按移交计划推进</div></div>
+  </div>
+</section>
+
+<!-- 06 TIMELINE -->
+<section class="slide" data-sec="1" data-title="模块吊装就位" data-torus="off"
+  data-cap="三个模块 M1、M2、M3 在年内吊装就位。" data-capen="three modules lifted within the year">
+  <div class="ttl"><div class="sub" data-a="fade"><span class="tag">01.3</span><span class="k">MODULES · LIFT-IN 2025</span></div><h2 class="h" data-a="redact" style="--d:.1s">模块吊装就位</h2></div>
+  <div class="tl-stat" data-a="fade" style="--d:.3s"><span class="num" data-count="3">3</span><div class="l"><b>个模块</b><span class="k">LIFTED · 2025</span></div></div>
+  <div class="tl">
+    <div class="axis"></div>
+    <!-- months: x = 150 + (m-1)/12*1620 -->
+    <i class="mt" style="left:150px"><span>01</span></i><i class="mt" style="left:285px"><span>02</span></i><i class="mt" style="left:420px"><span>03</span></i><i class="mt" style="left:555px"><span>04</span></i><i class="mt" style="left:690px"><span>05</span></i><i class="mt" style="left:825px"><span>06</span></i><i class="mt" style="left:960px"><span>07</span></i><i class="mt" style="left:1095px"><span>08</span></i><i class="mt" style="left:1230px"><span>09</span></i><i class="mt" style="left:1365px"><span>10</span></i><i class="mt" style="left:1500px"><span>11</span></i><i class="mt" style="left:1635px"><span>12</span></i><i class="mt" style="left:1770px"><span>2026</span></i>
+    <div class="node hit" tabindex="0" style="left:481px" data-a="rise"><span class="code">M1</span><span class="stem" style="--d:.7s"></span><span class="pin"></span><div class="meta"><span class="d">03.15</span><b>首个模块<br>吊装就位</b></div></div>
+    <div class="node hit" tabindex="0" style="left:990px" data-a="rise"><span class="code">M2</span><span class="stem" style="--d:.9s"></span><span class="pin"></span><div class="meta"><span class="d">07.08</span><b>第二个模块<br>吊装就位</b></div></div>
+    <div class="node hit last" tabindex="0" style="left:1448px" data-a="rise"><span class="code hl">M3</span><span class="stem" style="--d:1.1s"></span><span class="pin"></span><div class="meta"><span class="d hl">10.20</span><b>第三个模块<br>吊装就位</b></div></div>
+    <div class="wpp" data-a="left" style="left:1635px;width:135px;--d:1.5s"></div>
+    <div class="wpp-l" data-a="fade" style="left:1648px;--d:1.7s">PKG-D →</div>
+  </div>
+</section>
+
+<!-- 07 HOURS -->
+<section class="slide" data-sec="2" data-title="工时管理" data-torus="off"
+  data-cap="全年工时 200,000 小时，标准工时占 87.0%。" data-capen="200,000 hours · 87.0% standard">
+  <div class="ttl"><div class="sub" data-a="fade"><span class="tag">02.1</span><span class="k">WORKTIME · SAMPLE YEAR · UNIT H</span></div><h2 class="h" data-a="redact" style="--d:.1s">工时管理</h2></div>
+  <div class="hrs">
+    <div data-a="fade" style="--d:.3s"><div class="num"><span data-count="200000" data-sep data-dur="1600">200,000</span><small>H</small></div><span class="k"><b>年度合计</b> · total hours</span></div>
+    <div data-a="fade" style="--d:.5s"><div class="num o"><span data-count="87.0" data-dec="1" data-suf="%">87.0%</span></div><span class="k"><b>标准工时占比</b> · standard share</span></div>
+  </div>
+  <!-- scale: 180,000 h = 1050 px -->
+  <div class="bars">
+    <div class="br" data-a="fade" style="--d:.6s"><span class="lb">PKG-A</span><div class="track"><div class="seg a" style="width:350px;--d:.7s">标准 60,000</div><div class="seg b" style="width:35px;--d:1.3s"></div><span class="out">+6,000</span></div></div>
+    <div class="br" data-a="fade" style="--d:.7s"><span class="lb">PKG-B</span><div class="track"><div class="seg a" style="width:630px;--d:.8s">标准 108,000</div><div class="seg b" style="width:105px;--d:1.4s"></div><span class="out">+18,000</span></div></div>
+    <div class="br" data-a="fade" style="--d:.8s"><span class="lb">PKG-C</span><div class="track"><div class="seg a" style="width:35px;--d:.9s"></div><div class="seg b" style="width:12px;--d:1.5s"></div><span class="out">标准 6,000 · +2,000</span></div></div>
+    <div class="axis" data-a="fade" style="--d:.9s"><span style="left:0">0</span><span style="left:350px">60,000</span><span style="left:700px">120,000</span><span style="left:1050px">180,000</span></div>
+    <div class="lg" data-a="fade" style="--d:1.2s"><span><i></i>标准工时</span><span><i class="b"></i>额外 + 场外 + 损失（由表中数据计算）</span></div>
+  </div>
+  <div class="hr-side">
+    <div class="loss" data-a="redact" style="--d:.9s"><span class="k"><b>损失</b> · loss hours</span><div class="num"><span data-count="1200" data-sep>1,200</span></div><div class="s">占全年 0.6% · A 200 / B 900 / C 100</div></div>
+    <p class="p" data-a="fade" style="--d:1.4s"><b>新增工时项目：</b>PKG-C，即将新增 PKG-D。<br><b>系统改进：</b>新增未填报提醒功能，减少数据处理时间。（虚构数据）</p>
+  </div>
+</section>
+
+<!-- 08 INCIDENT -->
+<section class="slide" data-sec="3" data-tr="scan" data-title="工具坠落磕碰事件" data-torus="off"
+  data-cap="工具坠落磕碰：一次典型的质量事件（虚构示例）。" data-capen="dropped tool dents equipment · a fictional quality event">
+  <div class="ttl"><div class="sub" data-a="fade"><span class="tag">03.1</span><span class="k">ISSUE 01 · INCIDENT REVIEW</span></div><h2 class="h" data-a="redact" style="--d:.1s">工具坠落磕碰事件</h2></div>
+  <div class="inc-big num" data-a="fade" style="--d:.3s"><span data-count="6.12" data-dec="2">6.12</span><small>2025</small></div>
+  <div class="inc-tags" data-a="fade" style="--d:.9s"><span class="tag s">QUALITY</span><span class="tag o">ZONE B · DEMO</span></div>
+  <div class="inc-ph">
+    <div class="ph hit" data-a="scale" style="--d:1s"><img src="{{p1}}" alt="现场 01"><i class="corner tl"></i><i class="corner br"></i><span class="lb">IMG 01</span></div>
+    <div class="ph hit" data-a="scale" style="--d:1.15s"><img src="{{p2}}" alt="现场 02"><i class="corner tl"></i><i class="corner br"></i><span class="lb">IMG 02</span></div>
+    <div class="ph hit" data-a="scale" style="--d:1.3s"><img src="{{p3}}" alt="设备"><i class="corner tl"></i><i class="corner br"></i><span class="lb">IMG 03</span><span class="cn-lb">设备</span></div>
+  </div>
+  <div class="inc-r"><div class="sheet">
+    <div class="row" data-a="rise" style="--d:.4s"><span class="i">01</span><span class="t">地点<small>LOCATION</small></span><span class="v">示例厂房 B 区平台</span></div>
+    <div class="row" data-a="rise" style="--d:.5s"><span class="i">02</span><span class="t">作业<small>TASK</small></span><span class="v">连接件安装</span></div>
+    <div class="row" data-a="rise" style="--d:.6s"><span class="i">03</span><span class="t">经过<small>RECAP</small></span><span class="v">扳手坠落 1 米至设备</span></div>
+    <div class="row" data-a="rise" style="--d:.7s"><span class="i">04</span><span class="t">后果<small>IMPACT</small></span><span class="v" data-a="redact" style="--d:1.2s">设备表面轻微凹痕</span></div>
+    <div class="row" data-a="rise" style="--d:.8s"><span class="i">05</span><span class="t">定性<small>CLASS</small></span><span class="v hl" data-a="redact" style="--d:1.4s">典型质量事件</span></div>
+  </div>
+  <p class="p" data-a="fade" style="--d:1.5s"><b>危害：</b>设备表面受损影响外观质量，后续修复占用了一定工期与资源。本页事件为虚构示例。</p></div>
+</section>
+
+<!-- 09 ACTIONS -->
+<section class="slide" data-sec="3" data-title="改进措施" data-torus="off"
+  data-cap="四项改进措施：防坠、交底、反馈、责任。" data-capen="four corrective actions">
+  <div class="ttl"><div class="sub" data-a="fade"><span class="tag">03.2</span><span class="k">CORRECTIVE ACTIONS · 改进措施</span></div><h2 class="h" data-a="redact" style="--d:.1s">改进措施</h2></div>
+  <div class="acts">
+    <div class="a" data-a="rise" style="--d:.3s"><span class="i">ACT-01</span><b>工具防坠</b><span class="kw"><span class="strike" style="--d:1s">系绳<span class="bar"><em>FIX</em></span></span><span>清点</span></span><p class="p">高处作业的手持工具一律系防坠绳；作业前后按清单清点工具数量，缺一件不收工。</p></div>
+    <div class="a" data-a="rise" style="--d:.4s"><span class="i">ACT-02</span><b>作业交底</b><span class="kw"><span class="strike" style="--d:1.15s">抽问<span class="bar"><em>FIX</em></span></span><span>流程</span></span><p class="p">开工前由班组长逐项交底，并随机抽问作业人员关键步骤，确认每个人清楚重点与难点。</p></div>
+    <div class="a" data-a="rise" style="--d:.5s"><span class="i">ACT-03</span><b>经验反馈</b><span class="kw"><span class="strike" style="--d:1.3s">复盘<span class="bar"><em>FIX</em></span></span><span>分享</span></span><p class="p">事件发生后一周内完成复盘，形成一页经验反馈单，在班前会上向全员分享。</p></div>
+    <div class="a" data-a="rise" style="--d:.6s"><span class="i">ACT-04</span><b>责任落实</b><span class="kw"><span class="strike" style="--d:1.45s">专人<span class="bar"><em>FIX</em></span></span><span>检查</span></span><p class="p">每个作业面指定一名防护责任人，负责成品保护措施的检查与签字确认。</p></div>
+  </div>
+</section>
+
+<!-- 10 THANKS -->
+<section class="slide" data-sec="4" data-tr="scan" data-title="谢谢" data-torus="960,600,640,.16,1.4"
+  data-cap="谢谢 · 严 慎 细 实" data-capen="thank you">
+  <div class="thx">
+    <svg viewBox="0 0 120 64" data-a="scale" style="--d:.1s"><use href="#glyph"/></svg>
+    <div class="mono" data-a="fade" style="--d:.4s" data-scramble>CNI23 · ITER ENGINEERING DEPARTMENT</div>
+    <h2 class="h" data-a="redact" style="--d:.5s">谢谢</h2>
+    <div class="creed4" data-a="fade" style="--d:1s"><span>严 RIGOR</span><span>慎 PRUDENCE</span><span>细 DETAIL</span><span>实 SUBSTANCE</span></div>
+  </div>
+</section>
+
+<!-- ===== SLIDES END ===== -->
+  <div id="shutter"></div><div id="scan"></div>
+  <div id="index" role="dialog" aria-label="目录"><div class="hd"><h2 class="h">全部页面</h2><span class="k">ESC 关闭 · 点击跳转</span></div><div class="grid"></div></div>
+  <div id="hint">← → / SPACE 翻页<br>G 目录 · F 全屏</div>
+</div></div>
+<script type="application/json" id="sections">[{"no":"00","code":"INTRO","en":"OPENING"},{"no":"01","code":"PRG","en":"PROJECT PROGRESS"},{"no":"02","code":"ACH","en":"HIGHLIGHTS"},{"no":"03","code":"GAP","en":"ISSUES & ACTIONS"},{"no":"04","code":"END","en":"CLOSING"}]</script>
+<script>
+(function(){
+  "use strict";
+  var doc=document.documentElement; doc.classList.add("js");
+  var stage=document.getElementById("stage");
+  var slides=[].slice.call(document.querySelectorAll(".slide"));
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cur=-1,busy=false,queued=null;
+  var SEC=JSON.parse(document.getElementById("sections").textContent);
+  var BASE_SIG=getComputedStyle(doc).getPropertyValue("--signal-rgb").trim()||"0,78,161",SIG=BASE_SIG;
+  function hexRgb(h){h=h.replace("#","");return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16);}).join(",");}
+  var scale=1;
+  function fit(){var w=window.innerWidth,h=window.innerHeight;scale=Math.min(w/1920,h/1080);stage.style.transform="translate(-50%,-50%) scale("+scale+")";resizeCanvas();}
+  var dotsEl=document.querySelector(".hud-prog .dots"),lblEl=document.querySelector(".hud-prog .lbl");
+  var capCn=document.querySelector(".hud-cap .cn"),capEn=document.querySelector(".hud-cap .en");
+  var cntEl=document.querySelector(".hud-count .n"),codeEl=document.querySelector(".hud-count .tag");
+  var ticks=document.querySelector(".hud-ticks");
+  (function(){var h="";for(var i=0;i<SEC.length;i++){if(i)h+='<i class="seg"></i>';h+='<i class="dot"></i>';}dotsEl.innerHTML=h;ticks.innerHTML=slides.map(function(){return "<i></i>";}).join("");})();
+  var typeTimer;
+  function typeCap(cn,en){clearInterval(typeTimer);capCn.textContent="";capEn.textContent=en||"";if(reduce){capCn.textContent=cn;return;}
+    var i=0;typeTimer=setInterval(function(){i++;capCn.textContent=cn.slice(0,i);if(i>=cn.length)clearInterval(typeTimer);},42);}
+  function hud(n){var s=slides[n],sec=+s.dataset.sec;
+    dotsEl.querySelectorAll(".dot").forEach(function(d,i){d.className="dot"+(i<sec?" past":i===sec?" now":"");});
+    dotsEl.querySelectorAll(".seg").forEach(function(d,i){d.className="seg"+(i<sec?" past":"");});
+    lblEl.textContent=SEC[sec].no+" · "+SEC[sec].en;
+    cntEl.textContent=String(n+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");
+    codeEl.textContent=SEC[sec].code;
+    [].forEach.call(ticks.children,function(t,i){t.className=i<n?"on":i===n?"cur":"";});
+    typeCap(s.dataset.cap||"",s.dataset.capen||"");}
+  var GL="ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/#+▮▯";
+  function scramble(el){var final=el.dataset.final||(el.dataset.final=el.textContent);if(reduce){el.textContent=final;return;}
+    var dur=+(el.dataset.dur||700),t0=performance.now();
+    (function step(t){var p=Math.min(1,(t-t0)/dur),out="";for(var i=0;i<final.length;i++){var c=final[i];if(c===" "||p*final.length>i+(1-p)*2)out+=c;else out+=GL[(Math.random()*GL.length)|0];}
+      el.textContent=out;if(p<1)requestAnimationFrame(step);else el.textContent=final;})(t0);}
+  function fmt(v,el){var dec=+(el.dataset.dec||0),s=v.toFixed(dec);if(el.dataset.sep!==undefined){var p=s.split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");s=p.join(".");}return (el.dataset.pre||"")+s+(el.dataset.suf||"");}
+  function count(el){var to=+el.dataset.count,from=+(el.dataset.from||0),dur=+(el.dataset.dur||1400);if(reduce){el.textContent=fmt(to,el);return;}
+    var t0=performance.now();(function step(t){var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,4);el.textContent=fmt(from+(to-from)*e,el);if(p<1)requestAnimationFrame(step);})(t0);}
+  function delayOf(el){var a=el.closest("[data-a]")||el;var d=a.style.getPropertyValue("--d");return (parseFloat(d)||0)*1000;}
+  var fxTimers=[];
+  function play(s){fxTimers.forEach(clearTimeout);fxTimers=[];s.classList.remove("play");void s.offsetWidth;s.classList.add("play","played");
+    s.querySelectorAll("[data-scramble]").forEach(function(el){fxTimers.push(setTimeout(function(){scramble(el);},delayOf(el)+120));});
+    s.querySelectorAll("[data-count]").forEach(function(el){el.textContent=fmt(+(el.dataset.from||0),el);fxTimers.push(setTimeout(function(){count(el);},delayOf(el)+150));});
+    s.querySelectorAll(".ph").forEach(function(p){p.classList.remove("hot");fxTimers.push(setTimeout(function(){p.classList.add("hot");},delayOf(p)+1500));});}
+  var shutter=document.getElementById("shutter"),scan=document.getElementById("scan");
+  function runShutter(rev){var bars=[[18,90,0],[44,22,.05],[61,140,.02],[82,36,.08]];
+    shutter.innerHTML=bars.map(function(b){return '<i style="top:'+b[0]+'%;height:'+b[1]+'px;animation-delay:'+b[2]+'s"></i>';}).join("");
+    shutter.className="run"+(rev?" rev":"");setTimeout(function(){shutter.className="";shutter.innerHTML="";},800);}
+  function go(n){n=Math.max(0,Math.min(slides.length-1,n));if(n===cur)return;if(busy){queued=n;return;}
+    var prev=slides[cur],next=slides[n],rev=n<cur,tr=reduce||cur<0?"cut":(next.dataset.tr||"whip");
+    busy=true;cur=n;var sg=next.dataset.signal||"";if(sg){stage.style.setProperty("--signal",sg);SIG=hexRgb(sg);}else{stage.style.removeProperty("--signal");SIG=BASE_SIG;}hud(n);setTorus(next);try{history.replaceState(null,"","#s"+(n+1));}catch(_){}
+    var finish=function(){busy=false;if(queued!==null){var q=queued;queued=null;go(q);}};
+    if(tr==="cut"||!prev){if(prev)prev.classList.remove("is-active","play");next.classList.add("is-active");play(next);setTimeout(finish,60);return;}
+    if(tr==="scan"){scan.dataset.code=SEC[+next.dataset.sec].no+" · "+SEC[+next.dataset.sec].code;scan.classList.remove("run");void scan.offsetWidth;scan.classList.add("run");
+      setTimeout(function(){prev.classList.remove("is-active","play","out","in","rev");next.classList.add("is-active");play(next);},380);
+      setTimeout(function(){scan.classList.remove("run");finish();},900);return;}
+    runShutter(rev);prev.classList.add("out");if(rev)prev.classList.add("rev");
+    setTimeout(function(){prev.classList.remove("is-active","out","in","rev","play");next.classList.add("is-active","in");if(rev)next.classList.add("rev");play(next);
+      setTimeout(function(){next.classList.remove("in","rev");finish();},760);},360);}
+  window.Deck={go:go,slides:slides};
+  var idx=document.getElementById("index");
+  document.addEventListener("keydown",function(e){var k=e.key;
+    if(idx.classList.contains("open")){if(k==="Escape"||k==="g"||k==="G")toggleIndex(false);return;}
+    if(k==="ArrowRight"||k==="PageDown"||k===" "||k==="Enter"){e.preventDefault();go(cur+1);}
+    else if(k==="ArrowLeft"||k==="PageUp"||k==="Backspace"){e.preventDefault();go(cur-1);}
+    else if(k==="Home")go(0);else if(k==="End")go(slides.length-1);
+    else if(k==="f"||k==="F"){try{if(!document.fullscreenElement)doc.requestFullscreen().catch(function(){});else document.exitFullscreen();}catch(_){}}
+    else if(k==="g"||k==="G"||k==="Escape")toggleIndex();hideHint();});
+  var wheelLock=0;
+  window.addEventListener("wheel",function(e){if(idx.classList.contains("open"))return;var now=Date.now();if(now<wheelLock||Math.abs(e.deltaY)<18)return;wheelLock=now+900;go(cur+(e.deltaY>0?1:-1));hideHint();},{passive:true});
+  var tx=null,ty=null;
+  window.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  window.addEventListener("touchend",function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1));
+    else if(Math.abs(dx)<10&&Math.abs(dy)<10&&!e.target.closest(".hit,a,button"))go(cur+(e.changedTouches[0].clientX>window.innerWidth*0.3?1:-1));tx=null;},{passive:true});
+  stage.addEventListener("click",function(e){if(e.target.closest(".hit,a,button,#index,[data-go]"))return;if("ontouchstart" in window)return;var r=stage.getBoundingClientRect();go(cur+((e.clientX-r.left)/r.width>0.22?1:-1));});
+  document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g){e.stopPropagation();go(+g.dataset.go);}},true);
+  function toggleIndex(force){var open=force===undefined?!idx.classList.contains("open"):force;
+    if(open){idx.querySelector(".grid").innerHTML=slides.map(function(s,i){return '<button class="'+(i===cur?"cur":"")+'" data-i="'+i+'"><span class="i">'+String(i+1).padStart(2,"0")+" · "+SEC[+s.dataset.sec].code+'</span><span class="t">'+(s.dataset.title||"")+"</span></button>";}).join("");idx.classList.add("open");}
+    else idx.classList.remove("open");}
+  idx.addEventListener("click",function(e){var b=e.target.closest("button[data-i]");if(b){toggleIndex(false);go(+b.dataset.i);}else if(e.target===idx)toggleIndex(false);});
+  document.querySelector(".hud-count").addEventListener("click",function(e){e.stopPropagation();toggleIndex();});
+  var hint=document.getElementById("hint");function hideHint(){if(hint)hint.classList.add("gone");}setTimeout(hideHint,6000);
+  /* torus */
+  var cv=document.getElementById("torus"),ctx=cv.getContext("2d"),k=1;
+  function resizeCanvas(){k=Math.min(2,(window.devicePixelRatio||1)*scale);if(k<0.6)k=0.6;cv.width=1920*k;cv.height=1080*k;cv.style.width="1920px";cv.style.height="1080px";}
+  var T={x:1300,y:560,s:330,a:0,tilt:1.05},G={x:1300,y:560,s:330,a:0,tilt:1.05},mx=0,my=0;
+  stage.addEventListener("mousemove",function(e){var r=stage.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5);my=((e.clientY-r.top)/r.height-.5);});
+  function setTorus(s){var p=(s.dataset.torus||"off").split(",");if(p[0]==="off"){G.a=0;return;}G.x=+p[0];G.y=+p[1];G.s=+p[2];G.a=+p[3];G.tilt=p[4]?+p[4]:1.05;}
+  var R=1,A=.36,KAP=1.7,DEL=.33,NP=36,NT=13,spin=0,head=0;
+  function pt(phi,t,ct,st,cs,ss){var r=R+A*Math.cos(t+DEL*Math.sin(t)),z=KAP*A*Math.sin(t);var x=r*Math.cos(phi),y=r*Math.sin(phi);
+    var x1=x*cs-y*ss,y1=x*ss+y*cs;var y2=y1*ct-z*st,z2=y1*st+z*ct;var f=4.2/(4.2+y2);return [x1*f,-z2*f,y2];}
+  function frame(){requestAnimationFrame(frame);var e=.06;T.x+=(G.x-T.x)*e;T.y+=(G.y-T.y)*e;T.s+=(G.s-T.s)*e;T.a+=(G.a-T.a)*e;T.tilt+=(G.tilt-T.tilt)*e;
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);if(T.a<.005)return;
+    if(!reduce){spin+=.0016;head+=.012;}
+    var tilt=T.tilt+my*.12,sp=spin+mx*.25,ct=Math.cos(tilt),st=Math.sin(tilt),cs=Math.cos(sp),ss=Math.sin(sp);
+    ctx.setTransform(k*T.s,0,0,k*T.s,k*(T.x+mx*-24),k*(T.y+my*-16));ctx.lineCap="round";
+    var i,j,a,P,Q,M=56;
+    for(i=0;i<NP;i++){var phi=i/NP*Math.PI*2,major=i%4===0;P=pt(phi,0,ct,st,cs,ss);
+      for(j=1;j<=M;j++){Q=pt(phi,j/M*Math.PI*2,ct,st,cs,ss);a=Math.max(.04,Math.min(1,(1.25-(P[2]+Q[2])*.5)/2.3));
+        ctx.strokeStyle="rgba(17,17,17,"+(a*T.a*(major?.95:.42))+")";ctx.lineWidth=(major?1.6:.8)/T.s;ctx.beginPath();ctx.moveTo(P[0],P[1]);ctx.lineTo(Q[0],Q[1]);ctx.stroke();P=Q;}}
+    for(i=0;i<NT;i++){var t=i/NT*Math.PI*2;P=pt(0,t,ct,st,cs,ss);
+      for(j=1;j<=96;j++){Q=pt(j/96*Math.PI*2,t,ct,st,cs,ss);a=Math.max(.03,Math.min(1,(1.25-(P[2]+Q[2])*.5)/2.3));
+        ctx.strokeStyle="rgba(17,17,17,"+(a*T.a*.45)+")";ctx.lineWidth=.7/T.s;ctx.beginPath();ctx.moveTo(P[0],P[1]);ctx.lineTo(Q[0],Q[1]);ctx.stroke();P=Q;}}
+    var q=3,L=220,base=head;
+    for(j=0;j<L;j++){var tt=base-j*.045,p1=pt(tt/q,tt,ct,st,cs,ss),p2=pt((tt-.045)/q,tt-.045,ct,st,cs,ss);var al=(1-j/L);al=al*al*T.a;
+      ctx.strokeStyle="rgba("+SIG+","+al+")";ctx.lineWidth=(2.2*(1-j/L)+.4)/T.s;ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.stroke();}
+    var H=pt(base/q,base,ct,st,cs,ss);ctx.fillStyle="rgba("+SIG+","+T.a+")";ctx.beginPath();ctx.arc(H[0],H[1],5/T.s,0,7);ctx.fill();}
+  window.addEventListener("resize",fit);fit();requestAnimationFrame(frame);
+  var m=/^#s(\d+)$/.exec(location.hash||"");go(m?Math.max(0,+m[1]-1):0);
+})();
+</script>
+</body></html>
